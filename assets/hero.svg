@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1f2a52"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#g)"/>
+<text x="80" y="150" font-family="system-ui,sans-serif" font-size="96" font-weight="800" fill="#e8ecf8">AI Origin Detector</text>
+<text x="82" y="225" font-family="system-ui,sans-serif" font-size="42" fill="#8fb0ff">Link · Image · Video · Music · Text · Code</text>
+<g font-family="system-ui,sans-serif" font-size="34" fill="#e8ecf8">
+<rect x="80" y="300" width="360" height="70" rx="18" fill="#1d2547" stroke="#4f6bff" stroke-width="2"/><text x="105" y="347">60+ signatures</text>
+<rect x="470" y="300" width="430" height="70" rx="18" fill="#1d2547" stroke="#4f6bff" stroke-width="2"/><text x="495" y="347">AI characteristics</text>
+<rect x="930" y="300" width="390" height="70" rx="18" fill="#1d2547" stroke="#4f6bff" stroke-width="2"/><text x="955" y="347">Music structure</text>
+<rect x="80" y="400" width="430" height="70" rx="18" fill="#1d2547" stroke="#4f6bff" stroke-width="2"/><text x="105" y="447">C2PA + watermarks</text>
+<rect x="540" y="400" width="300" height="70" rx="18" fill="#1d2547" stroke="#4f6bff" stroke-width="2"/><text x="565" y="447">Calibrated %</text></g>
+<g><rect x="80" y="700" width="160" height="30" rx="8" fill="#37c978"/><rect x="260" y="670" width="160" height="60" rx="8" fill="#37c978"/><rect x="440" y="560" width="160" height="170" rx="8" fill="#ef5350"/><rect x="620" y="545" width="160" height="185" rx="8" fill="#ef5350"/><rect x="800" y="650" width="160" height="80" rx="8" fill="#f5c542"/><rect x="980" y="690" width="160" height="40" rx="8" fill="#37c978"/><rect x="1160" y="600" width="160" height="130" rx="8" fill="#f5c542"/><rect x="1340" y="680" width="160" height="50" rx="8" fill="#37c978"/></g>
+<text x="80" y="800" font-family="system-ui,sans-serif" font-size="34" fill="#b4c0dc">Probabilistic evidence, not proof · Free · MIT · Local-first</text>
+</svg>

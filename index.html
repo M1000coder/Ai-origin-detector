@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Origin Detector — image, video, audio, text, code, project</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🔎 AI Origin Detector</h1><p>Link · image · video · audio/music · text · code · project ZIP · website · AI characteristics · watermark verifiers — provenance first, calibrated probabilities, micro-segment scores, likely-generator attribution. <strong>100% local by default. No absolute certainty exists — anyone promising it is selling something.</strong></p></header>
+<main>
+<section class="card warn"><strong>⚠️ Not proof.</strong> A score is evidence to investigate, never a basis to accuse a person. Strong evidence = validated C2PA / watermark. Weak signals = style, smoothness, phrases. Short or edited content is where detectors fail most.</section>
+<nav class="tabs">
+<button data-tab="link" class="on">🔗 Link</button><button data-tab="image">🖼️ Image</button><button data-tab="text">📝 Text</button><button data-tab="code">💻 Code</button><button data-tab="video">🎬 Video</button><button data-tab="audio">🎵 Audio / Music</button><button data-tab="project">🗂️ Project ZIP / Site</button><button data-tab="profiles">🧬 AI characteristics</button><button data-tab="watermarks">💧 Watermark verifiers</button><button data-tab="apis">🔌 Detector APIs</button><button data-tab="bench">🧪 Benchmark</button>
+</nav>
+
+<section id="tab-link" class="tab on card"><h2>Analyse from a link</h2>
+<p>Paste a direct link to an image, video, audio/music file, text, code, ZIP project, GitHub repo or website. The type is detected automatically, the file is fetched <strong>in your browser</strong> (only if the site allows CORS) and analysed locally — nothing is uploaded to us.</p>
+<div class="row"><input id="linkUrl" placeholder="https://…/image.png · video.mp4 · song.mp3 · github.com/user/repo"><button id="linkBtn">Analyse link</button></div>
+<div id="linkOut" class="muted"></div>
+<p class="muted"><strong>TikTok / YouTube / Instagram / X links:</strong> these platforms block direct original-file access and re-encode everything (provenance usually stripped). No scraping or download circumvention here — the tool shows the lawful route (your own download / creator original), then you drop the file in the matching tab.</p></section>
+
+<section id="tab-image" class="tab card">
+<h2>Image forensics</h2><p>Drop an image: metadata/C2PA/generator signatures + pixel noise, gradients, saturation, colour diversity. Nothing uploads.</p>
+<input type="file" id="imgFile" accept="image/*"><div id="imgPreview"></div>
+<details><summary>Optional: Sightengine free-tier check (your keys, memory only)</summary>
+<p>Free tier existed at research time (2,000 ops/month). Keys are used once from memory, never stored/exported. Image must be at a public URL for this route.</p>
+<input id="seUser" placeholder="api_user"><input id="seSecret" type="password" placeholder="api_secret"><input id="seUrl" placeholder="https://public-image-url"><button id="seBtn">Check with Sightengine</button><span id="seOut"></span></details>
+</section>
+
+<section id="tab-text" class="tab card"><h2>Text stylometry + micro-segments</h2>
+<textarea id="textIn" rows="10" placeholder="Paste text (200+ words works best)…"></textarea>
+<button id="textBtn">Analyse text</button> <button id="textSample">Load model-style sample</button></section>
+
+<section id="tab-code" class="tab card"><h2>Code fingerprints + micro-segments</h2>
+<textarea id="codeIn" rows="12" placeholder="Paste code…"></textarea>
+<button id="codeBtn">Analyse code</button> <button id="codeSample">Load over-explained sample</button></section>
+
+<section id="tab-video" class="tab card"><h2>Video forensics (local)</h2>
+<p>Drop a video: container metadata (MP4/MOV/WebM boxes, C2PA uuid, encoder, camera/GPS tags, generator signatures) + sampled frames (temporal coherence, flicker/morphing proxies, corner watermark emblem proxy) + audio track analysis when the browser can decode it. Nothing uploads. Face/hand/text morphing is a grid-instability proxy here, not landmark detection — use the watermark/deepfake verifiers for stronger checks.</p>
+<input type="file" id="vidFile" accept="video/*">
+<div id="vidPreview"></div><div id="vidFrames" class="frames"></div><div id="vidInfo" class="muted"></div></section>
+
+<section id="tab-audio" class="tab card"><h2>Audio / voice / music forensics (local)</h2>
+<p>Drop audio: container tags (WAV/MP3 ID3/FLAC/Ogg, generator signatures) + decoded signal analysis (pitch stability, dynamics, breath/room noise, spectral cutoff, stereo HF correlation, beat regularity) with timeline micro-segments. Nothing uploads.</p>
+<div class="row"><select id="audioKind"><option value="auto">Auto (voice + music signals)</option><option value="voice">Voice / speech</option><option value="music">Music</option></select>
+<input type="file" id="audFile" accept="audio/*"></div>
+<canvas id="wave" width="900" height="120" style="width:100%;background:#0e1430;border-radius:10px"></canvas>
+<div id="audInfo" class="muted"></div>
+<h3>Lyrics check (Suno/Udio/Mureka tags &amp; structure)</h3>
+<textarea id="lyricsIn" rows="7" placeholder="Paste lyrics — [Verse]/[Chorus] tags, repetition, rhyme and syllable regularity are checked…"></textarea>
+<button id="lyricsBtn">Analyse lyrics</button></section>
+
+<section id="tab-profiles" class="tab card"><h2>AI characteristics database</h2>
+<p>Typical fingerprints per major generator: dimensions/durations/fps, metadata, watermarks, artefacts. <strong>Weak priors, never proof</strong> — crops, upscales, re-encodes and new versions erase them. Search:</p>
+<div class="row"><input id="profileSearch" placeholder="suno, veo, midjourney, claude, watermark…"></div>
+<div id="profileList"></div>
+<h3>Music generators</h3><div id="musicProfileList"></div></section>
+
+<section id="tab-project" class="tab card"><h2>Whole project / website</h2>
+<p>ZIP: every text/code file scored, micro-segments inside, aggregate + per-file table. Site: fetches a public URL you have rights to analyse (CORS permitting).</p>
+<input type="file" id="zipFile" accept=".zip">
+<div class="row"><input id="siteUrl" placeholder="https://example.com"><button id="siteBtn">Analyse site</button></div>
+<div id="projectOut"></div></section>
+
+<section id="tab-watermarks" class="tab card"><h2>Official watermark &amp; provenance verifiers</h2>
+<p>Every major AI company marks output differently, and <strong>only the maker (or its partners) can read its invisible watermark</strong>. No tool finds “all watermarks”: use the official verifier for the suspected source, then paste its verdict into the ensemble in the APIs tab. A clean result never proves human origin.</p>
+<div id="wmList"></div></section>
+
+<section id="tab-apis" class="tab card"><h2>Detector API catalogue</h2><div id="apiList"></div>
+<h3>Add an external score to the ensemble</h3>
+<div class="row"><input id="extName" placeholder="Detector name"><input id="extScore" type="number" min="0" max="100" placeholder="AI %"><button id="extBtn">Add score</button></div>
+<p class="muted">Manual scores from Pangram/GPTZero/SynthID/C2PA verifiers can be blended with local evidence.</p></section>
+
+<section id="tab-bench" class="tab card"><h2>Labelled benchmark</h2><p>Tiny sanity set shipped with the repo. Real evaluation needs hundreds of labelled samples per generator, genre and edit level — see docs/METHOD.md.</p>
+<button id="benchBtn">Run benchmark</button><div id="benchOut"></div></section>
+
+<section class="card" id="resultCard" hidden><h2>Result</h2><div id="result"></div>
+<div class="row"><button id="dlJson">Export JSON report</button><button id="dlMd">Export Markdown report</button></div></section>
+</main>
+<footer>Free & MIT · Local-first · Provenance &gt; vibes · <a href="docs/LINKS.md">Links</a> · <a href="docs/CHARACTERISTICS.md">Characteristics</a> · <a href="docs/MUSIC.md">Music</a> · <a href="docs/VIDEO_AUDIO.md">Video/Audio</a> · <a href="docs/WATERMARKS.md">Watermarks</a> · <a href="docs/METHOD.md">Method</a> · <a href="docs/APIS.md">APIs</a> · <a href="docs/ETHICS.md">Ethics</a></footer>
+<script src="core.js"></script><script src="app.js"></script></body></html>
