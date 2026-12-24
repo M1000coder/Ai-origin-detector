@@ -56,4 +56,4 @@ Open `index.html` in a browser (or enable GitHub Pages: Settings → Pages → `
 node tests/core.test.js
 ```
 
-MIT licence. No personal data, no tracking, no uploads by default.
+No personal data, no tracking, no uploads by default.
