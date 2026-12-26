@@ -56,4 +56,6 @@ Open `index.html` in a browser (or enable GitHub Pages: Settings → Pages → `
 node tests/core.test.js
 ```
 
+The video and audio fixture tests require `ffmpeg`; the GitHub Actions workflow installs it automatically.
+
 No personal data, no tracking, no uploads by default.
